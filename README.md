@@ -1,7 +1,12 @@
 # Family Nest · 过渡期钱袋子
 
+[![CI](https://github.com/jaylinwang/family-nest/actions/workflows/ci.yml/badge.svg)](https://github.com/jaylinwang/family-nest/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-16a34a)](https://family-nest-nu.vercel.app)
+
 > 面向**离职转型、自由职业、独立开发与 Gap Year** 的开源家庭/个人财务安全感账本 + AI 规划 Skill。
 >
+> **在线演示站**：https://family-nest-nu.vercel.app （纯浏览器本地隔离，免登录直接体验家庭版/个人版示例）
 > **English README**: [README.en.md](./README.en.md)
 
 大多数记账软件都在教你怎么分类每一杯奶茶，但在你决定辞职、转自由职业或开始做自己项目的那个节点，真正让你和家人睡不着觉的只有三个问题：

@@ -1,7 +1,12 @@
 # Family Nest
 
+[![CI](https://github.com/jaylinwang/family-nest/actions/workflows/ci.yml/badge.svg)](https://github.com/jaylinwang/family-nest/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20Now-16a34a)](https://family-nest-nu.vercel.app)
+
 > Open-source financial runway & transition ledger + AI planning Skill for career breaks, freelancing, and indie startups.
 >
+> **Live Demo**: https://family-nest-nu.vercel.app (browser-only LocalStorage isolation, no sign-up required)
 > **中文文档**: [README.md](./README.md)
 
 When you leave a full-time job to build your own thing, freelance, or take a sabbatical, traditional expense trackers miss what actually keeps you and your partner awake at night:
