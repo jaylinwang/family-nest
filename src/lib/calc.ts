@@ -328,7 +328,7 @@ export function makeSummaryBrief(data: WalletData, m: WalletMetrics, activeMonth
     : `3. 本月进出账：本月${subject}花销 ${fmtWan(m.activeMonthSpend)}（${m.activeMonthRecorded ? `已记 ${m.activeMonthExpenseCount} 笔` : '按预算'}），新挣了 ${fmtYuan(m.earnedInMonth)}（多顶了 ${m.extraDaysInMonth.toFixed(1)} 天生活费），实际只从存款里花了 ${fmtWan(m.netUsedInMonth)}。`;
 
   const promiseLine = data.promise.enabled
-    ? `\n4. ${isFamily ? '咱俩的约定' : '过渡期约定'}：现在走到第 ${data.promise.currentMonth} / ${data.promise.totalMonths} 个月（至 ${m.promiseEndText}），按最新家底就算一分不挣，到期也还剩约 ${fmtWan(m.remainAtPromiseEnd)}。`
+    ? `\n4. ${data.promise.title || (isFamily ? '咱俩的约定' : '过渡期约定')}：现在走到第 ${data.promise.currentMonth} / ${data.promise.totalMonths} 个月（至 ${m.promiseEndText}），按最新家底就算一分不挣，到期也还剩约 ${fmtWan(m.remainAtPromiseEnd)}。`
     : '';
 
   return `${isFamily ? `同步一下 ${monthLabel} 家里的账，心里踏实点：` : `${monthLabel} 过渡期财务复盘：`}

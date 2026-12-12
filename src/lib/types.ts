@@ -88,6 +88,7 @@ export interface WalletData {
   };
   promise: {
     enabled: boolean;
+    title: string;
     totalMonths: number;
     currentMonth: number;
     targetCoverMinPct: number;

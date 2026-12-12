@@ -70,7 +70,8 @@ export function createDefaultWalletData(mode: LedgerMode = 'family'): WalletData
       months: 12,
     },
     promise: {
-      enabled: true,
+      enabled: false,
+      title: isFamily ? '咱俩的过渡期约定' : '给自己的过渡期约定',
       totalMonths: 12,
       currentMonth: 1,
       targetCoverMinPct: 30,
@@ -132,6 +133,7 @@ export function createDemoPreset(mode: LedgerMode = 'family'): WalletData {
     startDate: `${prevYM}-01`,
     promise: {
       ...base.promise,
+      enabled: isFamily,
       currentMonth: 2,
     },
     monthlyLedgers: {
@@ -353,6 +355,10 @@ export function normalizeWalletData(raw: unknown, markOnboarded = false): Wallet
         typeof promiseIn.enabled === 'boolean'
           ? promiseIn.enabled
           : base.promise.enabled,
+      title:
+        typeof promiseIn.title === 'string' && promiseIn.title.trim()
+          ? promiseIn.title.trim()
+          : base.promise.title,
       totalMonths,
       currentMonth,
       targetCoverMinPct: Math.min(
@@ -364,7 +370,7 @@ export function normalizeWalletData(raw: unknown, markOnboarded = false): Wallet
         Math.round(safeNum(promiseIn.targetCoverMaxPct, base.promise.targetCoverMaxPct))
       ),
       note:
-        typeof promiseIn.note === 'string' && promiseIn.note.trim()
+        typeof promiseIn.note === 'string'
           ? promiseIn.note.trim()
           : base.promise.note,
     },

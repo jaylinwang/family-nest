@@ -38,10 +38,11 @@ Family Nest 支持在首次向导或「钱袋 → 导入 JSON」中直接导入�
     "months": 12                  // 可领月数
   },
   "promise": {
-    "enabled": true,              // 是否展示过渡期约定卡片
+    "enabled": false,             // 可选定制模块，默认 false；开启后展示首页约定进度卡
+    "title": "咱俩的过渡期约定",    // 自定义约定标题
     "totalMonths": 12,            // 约定探索总月数
     "currentMonth": 1,            // 当前第几月（从 1 开始）
-    "targetCoverMinPct": 30,      // 目标自给下限（%）
+    "targetCoverMinPct": 30,      // 目标自给下限（%），设为 0 表示不设收入门槛
     "targetCoverMaxPct": 50,      // 目标自给上限（%）
     "note": "到期如果还没达到自给目标，就按约定回归稳定工作，绝不硬撑。"
   },

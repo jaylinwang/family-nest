@@ -544,7 +544,7 @@ export default function NestApp({
   const simUsablePool = metrics.cashForLiving + simEquityPool + simSubsidyBonus;
   const simNetNeed = Math.max(0, data.sim.monthlySpend - data.sim.monthlyEarn);
   const simMonths = simNetNeed === 0 ? 999 : simUsablePool / simNetNeed;
-  const simPromiseMonths = Math.max(1, data.promise.totalMonths);
+  const simPromiseMonths = data.promise.enabled ? Math.max(1, data.promise.totalMonths) : 12;
   const simRemainAtPromise = Math.max(
     0,
     data.buckets.emergencyMoney + simUsablePool - simPromiseMonths * simNetNeed
@@ -986,16 +986,14 @@ export default function NestApp({
               )}
             </section>
 
-            {/* 卡片 3：过渡期约定与负债进度（按开关动态展示） */}
-            {(data.promise.enabled || data.debt.enabled) && (
+            {/* 卡片 3：可选定制模块（过渡期约定 / 负债进度） */}
+            {data.promise.enabled || data.debt.enabled ? (
               <section className="rounded-3xl p-5 sm:p-6 bg-[var(--card)] border border-[var(--border)] space-y-4">
                 <h2 className="text-base font-semibold">
                   {data.promise.enabled && data.debt.enabled
-                    ? `${isFamily ? '咱俩的约定' : '过渡期约定'}与${data.debt.label}`
+                    ? `${data.promise.title || (isFamily ? '咱俩的约定' : '过渡期约定')}与${data.debt.label}`
                     : data.promise.enabled
-                      ? isFamily
-                        ? '咱俩的过渡期约定'
-                        : '给自己的过渡期约定'
+                      ? data.promise.title || (isFamily ? '咱俩的过渡期约定' : '给自己的过渡期约定')
                       : `${data.debt.label}进度`}
                 </h2>
 
@@ -1003,7 +1001,7 @@ export default function NestApp({
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-medium">
-                        {data.promise.totalMonths} 个月自主探索约定
+                        {data.promise.title || `${data.promise.totalMonths} 个月过渡期约定`}
                       </span>
                       <span className="num text-[var(--muted-foreground)]">
                         第 {data.promise.currentMonth} / {data.promise.totalMonths} 个月
@@ -1020,12 +1018,19 @@ export default function NestApp({
                     </div>
                     <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
                       到 <strong className="text-[var(--foreground)]">{metrics.promiseEndText}</strong>
-                      ，目标覆盖日常开销的 {data.promise.targetCoverMinPct}%～{data.promise.targetCoverMaxPct}%（约{' '}
-                      <strong className="text-[var(--foreground)] num">
-                        {fmtWan((metrics.baseMonthlySpend * data.promise.targetCoverMinPct) / 100)}～
-                        {fmtWan((metrics.baseMonthlySpend * data.promise.targetCoverMaxPct) / 100)}/月
-                      </strong>
-                      ）。按最新家底算，就算接下来{' '}
+                      {data.promise.targetCoverMaxPct > 0 ? (
+                        <>
+                          ，目标覆盖日常开销的 {data.promise.targetCoverMinPct}%～{data.promise.targetCoverMaxPct}%（约{' '}
+                          <strong className="text-[var(--foreground)] num">
+                            {fmtWan((metrics.baseMonthlySpend * data.promise.targetCoverMinPct) / 100)}～
+                            {fmtWan((metrics.baseMonthlySpend * data.promise.targetCoverMaxPct) / 100)}/月
+                          </strong>
+                          ）。
+                        </>
+                      ) : (
+                        '。'
+                      )}
+                      按最新家底算，就算接下来{' '}
                       <strong className="text-[var(--foreground)] num">{metrics.promiseRemainMonths} 个月</strong>
                       一分不挣，到期手里依然还剩约{' '}
                       <strong className="text-[var(--foreground)] num">
@@ -1079,6 +1084,16 @@ export default function NestApp({
                   </button>
                 </div>
               </section>
+            ) : (
+              <div className="flex justify-center pt-1">
+                <button
+                  type="button"
+                  onClick={handleCopyBrief}
+                  className="w-full sm:w-auto h-11 px-5 rounded-2xl text-xs font-semibold bg-[var(--card)] text-[var(--secondary-foreground)] border border-[var(--border)] active:scale-[0.98] transition-transform cursor-pointer"
+                >
+                  一键复制本月安心简报
+                </button>
+              </div>
             )}
           </>
         )}
@@ -1461,7 +1476,7 @@ export default function NestApp({
                 </div>
                 <div className="p-3.5 rounded-2xl bg-[var(--secondary)]">
                   <div className="text-xs text-[var(--muted-foreground)]">
-                    {simPromiseMonths} 个月后手里还剩
+                    {data.promise.enabled ? `约定 ${simPromiseMonths} 个月后还剩` : '1 年后手里还剩'}
                   </div>
                   <div className="text-lg font-bold num mt-1">{fmtWan(simRemainAtPromise)}</div>
                 </div>
@@ -1790,6 +1805,169 @@ export default function NestApp({
               </div>
             </section>
 
+            {/* 可选定制：过渡期约定 */}
+            <section className="rounded-3xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <label className="inline-flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={data.promise.enabled}
+                    onChange={(e) =>
+                      updateData(
+                        (prev) => ({ ...prev, promise: { ...prev.promise, enabled: e.target.checked } }),
+                        e.target.checked ? '开启过渡期约定模块' : '关闭过渡期约定模块',
+                        true
+                      )
+                    }
+                    className="w-4 h-4 accent-[var(--primary)]"
+                  />
+                  <div>
+                    <div className="text-base font-semibold">过渡期约定（可选定制）</div>
+                    <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
+                      并非每个家庭都需要，开启后会在首页展示期限进度与底线预测
+                    </div>
+                  </div>
+                </label>
+                {data.promise.enabled && (
+                  <span className="text-xs font-semibold num text-[var(--primary)] shrink-0">
+                    {data.promise.currentMonth}/{data.promise.totalMonths} 月
+                  </span>
+                )}
+              </div>
+
+              {data.promise.enabled && (
+                <div className="space-y-3 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                      <span className="text-[var(--muted-foreground)]">约定标题</span>
+                      <input
+                        type="text"
+                        value={data.promise.title}
+                        onChange={(e) =>
+                          updateData(
+                            (prev) => ({ ...prev, promise: { ...prev.promise, title: e.target.value } }),
+                            '修改约定标题'
+                          )
+                        }
+                        placeholder="例如：1 年自主探索约定"
+                        className="w-full h-9 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-medium"
+                      />
+                    </div>
+                    <div className="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                      <span className="text-[var(--muted-foreground)]">约定进度（当前 / 总月数）</span>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="number"
+                          min={1}
+                          max={data.promise.totalMonths}
+                          value={data.promise.currentMonth}
+                          onChange={(e) =>
+                            updateData(
+                              (prev) => ({
+                                ...prev,
+                                promise: {
+                                  ...prev.promise,
+                                  currentMonth: Math.min(
+                                    prev.promise.totalMonths,
+                                    Math.max(1, Number(e.target.value || 1))
+                                  ),
+                                },
+                              }),
+                              '更新约定当前月数'
+                            )
+                          }
+                          className="w-full h-9 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold num"
+                        />
+                        <span className="text-[var(--muted-foreground)]">/</span>
+                        <input
+                          type="number"
+                          min={1}
+                          max={60}
+                          value={data.promise.totalMonths}
+                          onChange={(e) =>
+                            updateData(
+                              (prev) => ({
+                                ...prev,
+                                promise: {
+                                  ...prev.promise,
+                                  totalMonths: Math.max(1, Math.min(60, Number(e.target.value || 12))),
+                                },
+                              }),
+                              '更新约定总月数'
+                            )
+                          }
+                          className="w-full h-9 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold num"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                      <span className="text-[var(--muted-foreground)]">自给目标比例（%，填 0 不设门槛）</span>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={data.promise.targetCoverMinPct}
+                          onChange={(e) =>
+                            updateData(
+                              (prev) => ({
+                                ...prev,
+                                promise: {
+                                  ...prev.promise,
+                                  targetCoverMinPct: Math.min(100, Math.max(0, Number(e.target.value || 0))),
+                                },
+                              }),
+                              '更新约定自给下限'
+                            )
+                          }
+                          className="w-full h-9 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold num"
+                        />
+                        <span className="text-[var(--muted-foreground)]">～</span>
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={data.promise.targetCoverMaxPct}
+                          onChange={(e) =>
+                            updateData(
+                              (prev) => ({
+                                ...prev,
+                                promise: {
+                                  ...prev.promise,
+                                  targetCoverMaxPct: Math.min(100, Math.max(0, Number(e.target.value || 0))),
+                                },
+                              }),
+                              '更新约定自给上限'
+                            )
+                          }
+                          className="w-full h-9 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold num"
+                        />
+                        <span className="text-[var(--muted-foreground)]">%</span>
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                      <span className="text-[var(--muted-foreground)]">约定备注（显示在首页卡片末尾）</span>
+                      <input
+                        type="text"
+                        value={data.promise.note}
+                        onChange={(e) =>
+                          updateData(
+                            (prev) => ({ ...prev, promise: { ...prev.promise, note: e.target.value } }),
+                            '修改约定备注'
+                          )
+                        }
+                        placeholder="留空则只展示到期剩余预测"
+                        className="w-full h-9 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </section>
+
             {/* 默认固定账单模板 */}
             <section className="rounded-3xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-3">
               <div className="flex items-center justify-between">
@@ -1959,51 +2137,18 @@ export default function NestApp({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
-                  <span className="text-[var(--muted-foreground)]">约定进度（月）</span>
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      type="number"
-                      min={1}
-                      max={data.promise.totalMonths}
-                      value={data.promise.currentMonth}
-                      onChange={(e) =>
-                        updateData(
-                          (prev) => ({
-                            ...prev,
-                            promise: {
-                              ...prev.promise,
-                              currentMonth: Math.min(
-                                prev.promise.totalMonths,
-                                Math.max(1, Number(e.target.value || 1))
-                              ),
-                            },
-                          }),
-                          '更新约定当前月数'
-                        )
-                      }
-                      className="w-14 h-9 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-medium num"
-                    />
-                    <span className="text-[var(--muted-foreground)]">/</span>
-                    <input
-                      type="number"
-                      min={1}
-                      max={60}
-                      value={data.promise.totalMonths}
-                      onChange={(e) =>
-                        updateData(
-                          (prev) => ({
-                            ...prev,
-                            promise: {
-                              ...prev.promise,
-                              totalMonths: Math.max(1, Math.min(60, Number(e.target.value || 12))),
-                            },
-                          }),
-                          '更新约定总月数'
-                        )
-                      }
-                      className="w-14 h-9 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-medium num"
-                    />
-                  </div>
+                  <span className="text-[var(--muted-foreground)] shrink-0">账本名称</span>
+                  <input
+                    type="text"
+                    value={data.familyName}
+                    onChange={(e) =>
+                      updateData(
+                        (prev) => ({ ...prev, familyName: e.target.value }),
+                        '修改账本名称'
+                      )
+                    }
+                    className="w-36 h-9 text-right px-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-medium"
+                  />
                 </div>
               </div>
 

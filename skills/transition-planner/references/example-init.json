@@ -34,6 +34,7 @@
   },
   "promise": {
     "enabled": true,
+    "title": "咱俩的过渡期约定",
     "totalMonths": 12,
     "currentMonth": 1,
     "targetCoverMinPct": 30,

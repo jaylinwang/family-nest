@@ -353,44 +353,83 @@ export default function OnboardingModal({
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-                  <label className="text-[var(--muted-foreground)]">其他日常吃穿月预算（元）</label>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    step={500}
-                    value={draft.dailyOtherSpend}
-                    onChange={(e) =>
-                      setDraft((p) => ({
-                        ...p,
-                        dailyOtherSpend: Math.max(0, Number(e.target.value || 0)),
-                      }))
-                    }
-                    className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm num font-semibold"
-                  />
-                </div>
+              <div className="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+                <label className="text-[var(--muted-foreground)]">其他日常吃穿月预算（元）</label>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  step={500}
+                  value={draft.dailyOtherSpend}
+                  onChange={(e) =>
+                    setDraft((p) => ({
+                      ...p,
+                      dailyOtherSpend: Math.max(0, Number(e.target.value || 0)),
+                    }))
+                  }
+                  className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm num font-semibold"
+                />
+              </div>
 
-                <div className="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-                  <label className="text-[var(--muted-foreground)]">过渡期探索约定（月）</label>
+              <div className="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+                <label className="flex items-center justify-between cursor-pointer">
+                  <div>
+                    <div className="font-medium text-[var(--foreground)]">
+                      🤝 定制过渡期约定（可选）
+                    </div>
+                    <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">
+                      不是每个家庭都需要，有探索期限或止损约定时再开启
+                    </div>
+                  </div>
                   <input
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={60}
-                    value={draft.promise.totalMonths}
+                    type="checkbox"
+                    checked={draft.promise.enabled}
                     onChange={(e) =>
                       setDraft((p) => ({
                         ...p,
-                        promise: {
-                          ...p.promise,
-                          totalMonths: Math.max(1, Math.min(60, Number(e.target.value || 12))),
-                        },
+                        promise: { ...p.promise, enabled: e.target.checked },
                       }))
                     }
-                    className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm num font-semibold"
+                    className="w-4 h-4 accent-[var(--primary)] shrink-0"
                   />
-                </div>
+                </label>
+
+                {draft.promise.enabled && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    <input
+                      type="text"
+                      value={draft.promise.title}
+                      onChange={(e) =>
+                        setDraft((p) => ({
+                          ...p,
+                          promise: { ...p.promise, title: e.target.value },
+                        }))
+                      }
+                      placeholder="约定标题（如 1 年自主探索约定）"
+                      className="h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm"
+                    />
+                    <div className="flex items-center gap-1.5 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                      <span className="text-[var(--muted-foreground)] shrink-0">约定期限</span>
+                      <input
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        max={60}
+                        value={draft.promise.totalMonths}
+                        onChange={(e) =>
+                          setDraft((p) => ({
+                            ...p,
+                            promise: {
+                              ...p.promise,
+                              totalMonths: Math.max(1, Math.min(60, Number(e.target.value || 12))),
+                            },
+                          }))
+                        }
+                        className="w-full h-10 bg-transparent text-right text-sm num font-semibold focus:outline-none"
+                      />
+                      <span className="text-[var(--muted-foreground)]">个月</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           )}
