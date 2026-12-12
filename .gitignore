@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env
+.env*.local
+data/
+.family-nest-data.json
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

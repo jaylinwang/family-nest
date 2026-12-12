@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "mode": "family",
+  "onboardingDone": true,
+  "familyName": "家里的钱袋子",
+  "subtitle": "过渡期家庭财务安心账本",
+  "startDate": "2026-06-01",
+  "buckets": {
+    "emergencyTarget": 200000,
+    "emergencyMoney": 200000,
+    "livingMoney": 300000,
+    "spareCash": 100000
+  },
+  "equity": {
+    "enabled": true,
+    "label": "待变现股票 / 基金",
+    "preTax": 200000,
+    "afterTaxRate": 0.75
+  },
+  "debt": {
+    "enabled": true,
+    "label": "房贷",
+    "balance": 800000,
+    "rate": 3.3,
+    "totalMonths": 120,
+    "paidMonths": 0,
+    "monthly": 8000
+  },
+  "subsidy": {
+    "enabled": true,
+    "label": "过渡期失业金",
+    "monthlyAmount": 2000,
+    "months": 12
+  },
+  "promise": {
+    "enabled": true,
+    "totalMonths": 12,
+    "currentMonth": 1,
+    "targetCoverMinPct": 30,
+    "targetCoverMaxPct": 50,
+    "note": "到期如果还没达到自给目标，就按约定回归稳定工作，绝不硬撑。"
+  },
+  "fixedBills": [
+    { "id": "f1", "name": "房贷 / 房租", "amount": 8000 },
+    { "id": "f2", "name": "灵活就业社保（双方）", "amount": 2600 },
+    { "id": "f3", "name": "物业 / 水电 / 宽带话费", "amount": 900 }
+  ],
+  "dailyOtherSpend": 6500,
+  "monthlyLedgers": {},
+  "incomes": [],
+  "sim": {
+    "monthlyEarn": 6000,
+    "monthlySpend": 18000,
+    "includeEquity": true,
+    "includeSubsidy": true
+  }
+}

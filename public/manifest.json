@@ -1,0 +1,17 @@
+{
+  "name": "Family Nest · 过渡期钱袋子",
+  "short_name": "钱袋子",
+  "description": "面向离职转型、自由职业与创业过渡期的家庭/个人财务安全感账本",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

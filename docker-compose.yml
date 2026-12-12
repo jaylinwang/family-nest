@@ -1,0 +1,16 @@
+services:
+  family-nest:
+    build: .
+    container_name: family-nest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # 建议改成你自己的访问口令；留空则免密进入（仅限内网使用）
+      - FAMILY_PASSCODE=${FAMILY_PASSCODE:-}
+      # 建议用 `openssl rand -hex 24` 生成 >= 16 位随机密钥
+      - SESSION_SECRET=${SESSION_SECRET:-}
+      # 本地 JSON 持久化文件路径（配合下方 volumes 挂载到宿主机/NAS）
+      - DATA_FILE_PATH=/app/data/family-nest.json
+    volumes:
+      - ./data:/app/data
