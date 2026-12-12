@@ -1778,7 +1778,7 @@ export default function NestApp({
                         }
                         className="w-full h-10 bg-transparent text-right text-sm num font-semibold focus:outline-none"
                       />
-                      <span className="text-[var(--muted-foreground)]">元</span>
+                      <span className="text-[var(--muted-foreground)] shrink-0">元</span>
                     </div>
                     <div className="flex items-center gap-1.5 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
                       <span className="text-[var(--muted-foreground)] shrink-0">可领</span>
@@ -1796,9 +1796,9 @@ export default function NestApp({
                             '调整补贴月数'
                           )
                         }
-                        className="w-full h-10 bg-transparent text-right text-sm num font-semibold focus:outline-none"
+                        className="w-full min-w-0 h-10 bg-transparent text-right text-sm num font-semibold focus:outline-none"
                       />
-                      <span className="text-[var(--muted-foreground)]">个月</span>
+                      <span className="text-[var(--muted-foreground)] shrink-0 whitespace-nowrap">个月</span>
                     </div>
                   </div>
                 )}
@@ -1902,9 +1902,9 @@ export default function NestApp({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="space-y-2.5">
                     <div className="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-                      <span className="text-[var(--muted-foreground)]">自给目标比例（%，填 0 不设门槛）</span>
+                      <span className="text-[var(--muted-foreground)]">自给目标比例（%，填 0 不设收入门槛）</span>
                       <div className="flex items-center gap-1.5">
                         <input
                           type="number"
@@ -1925,7 +1925,7 @@ export default function NestApp({
                           }
                           className="w-full h-9 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold num"
                         />
-                        <span className="text-[var(--muted-foreground)]">～</span>
+                        <span className="text-[var(--muted-foreground)] shrink-0">～</span>
                         <input
                           type="number"
                           min={0}
@@ -1945,13 +1945,13 @@ export default function NestApp({
                           }
                           className="w-full h-9 text-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold num"
                         />
-                        <span className="text-[var(--muted-foreground)]">%</span>
+                        <span className="text-[var(--muted-foreground)] shrink-0">%</span>
                       </div>
                     </div>
                     <div className="p-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-1">
                       <span className="text-[var(--muted-foreground)]">约定备注（显示在首页卡片末尾）</span>
-                      <input
-                        type="text"
+                      <textarea
+                        rows={2}
                         value={data.promise.note}
                         onChange={(e) =>
                           updateData(
@@ -1960,7 +1960,7 @@ export default function NestApp({
                           )
                         }
                         placeholder="留空则只展示到期剩余预测"
-                        className="w-full h-9 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm"
+                        className="w-full p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm leading-relaxed resize-none"
                       />
                     </div>
                   </div>
